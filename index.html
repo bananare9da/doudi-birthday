@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 23rd Doudi 💖</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+    background: linear-gradient(-45deg,#0f172a,#312e81,#7c2d12,#be185d);
+    background-size: 400% 400%;
+    animation: bgMove 22s ease infinite;
+}
+@keyframes bgMove {
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:radial-gradient(circle,transparent 60%,rgba(0,0,0,.65));
+    pointer-events:none;
+}
+
+.container{
+    position:relative;
+    z-index:2;
+    padding:25px;
+    margin-top:30px;
+    display:inline-block;
+    background:rgba(0,0,0,.25);
+    backdrop-filter:blur(6px);
+    border-radius:20px;
+    box-shadow:0 0 40px rgba(255,255,255,.15);
+    opacity:0;
+    transform:translateY(30px);
+    animation:intro 3s ease forwards;
+}
+@keyframes intro{
+    to{opacity:1;transform:translateY(0)}
+}
+
+img{
+    width:80%;
+    max-width:300px;
+    border-radius:20px;
+    margin-bottom:20px;
+    box-shadow:0 0 30px rgba(255,180,220,.6);
+}
+
+.cake{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:6px;
+    margin:20px auto;
+    max-width:280px;
+}
+
+.candle{
+    width:10px;
+    height:42px;
+    background:linear-gradient(#ffd166,#fb8500);
+    border-radius:3px;
+    position:relative;
+}
+
+.flame{
+    position:absolute;
+    top:-16px;
+    left:50%;
+    transform:translateX(-50%);
+    width:12px;
+    height:16px;
+    background:radial-gradient(circle,#fff3b0,#ff9f1c);
+    border-radius:50%;
+    animation:flicker .15s infinite alternate;
+    box-shadow:0 0 15px rgba(255,200,100,1);
+    transition:opacity 1s,transform 1s;
+}
+@keyframes flicker{
+    from{transform:translateX(-50%) scale(1)}
+    to{transform:translateX(-50%) scale(1.25)}
+}
+
+.smoke{
+    position:absolute;
+    top:-20px;
+    left:50%;
+    width:10px;
+    height:10px;
+    background:rgba(200,200,200,.5);
+    border-radius:50%;
+    animation:smoke 3s ease forwards;
+}
+@keyframes smoke{
+    from{transform:translate(-50%,0) scale(.5);opacity:.6}
+    to{transform:translate(-50%,-40px) scale(1.5);opacity:0}
+}
+
+.quote{
+    font-size:16px;
+    line-height:1.6;
+    margin:20px;
+    padding:15px;
+    border-radius:12px;
+    background:rgba(0,0,0,.35);
+}
+
+button{
+    background:#ff4d6d;
+    color:white;
+    border:none;
+    padding:15px 25px;
+    font-size:18px;
+    border-radius:30px;
+    cursor:pointer;
+    box-shadow:0 0 20px rgba(255,77,109,.8);
+}
+
+/* ✨ Sparkles */
+.sparkle{
+    position:fixed;
+    width:4px;
+    height:4px;
+    background:white;
+    border-radius:50%;
+    opacity:.8;
+    filter:blur(1px);
+    animation:float 8s linear infinite;
+}
+@keyframes float{
+    from{transform:translateY(110vh)}
+    to{transform:translateY(-10vh)}
+}
+
+/* 🎬 Final screen */
+.final{
+    position:fixed;
+    inset:0;
+    background:black;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 4s ease;
+    z-index:10;
+}
+.final.show{opacity:1}
+
+.name{
+    font-size:36px;
+    letter-spacing:4px;
+    margin-bottom:25px;
+}
+
+.final-text{
+    font-size:22px;
+    line-height:1.6;
+    max-width:80%;
+    opacity:0;
+    animation:fadeText 4s ease forwards;
+    animation-delay:2s;
+}
+@keyframes fadeText{
+    to{opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+    <img src="us.jpg" alt="Us 💕">
+    <div class="cake" id="cake"></div>
+
+    <div class="quote">
+        “To my dear Doudi, you are a truly beautiful soul, and your presence lights up every moment.
+        On your special day, I just want you to know that the world is brighter with you in it,
+        and no one can ever shine quite like you. Happy BizBizDay!”
+    </div>
+
+    <button onclick="startExperience()">💖 Tap to start 💖</button>
+</div>
+
+<div class="final" id="final">
+    <div class="name" id="name"></div>
+    <div class="final-text">
+        There was no before you.<br>
+        There will be no after you.<br><br>
+        Only this moment — and you.
+    </div>
+</div>
+
+<audio id="music" src="birthday.mp3"></audio>
+
+<script>
+const music = document.getElementById("music");
+const final = document.getElementById("final");
+const main = document.getElementById("main");
+const nameEl = document.getElementById("name");
+
+function startExperience(){
+    music.play();
+}
+
+music.addEventListener("ended",()=>{
+    document.querySelectorAll(".flame").forEach((flame,i)=>{
+        setTimeout(()=>{
+            flame.style.opacity="0";
+            flame.style.transform="translateX(-50%) scale(.3)";
+            const smoke=document.createElement("div");
+            smoke.className="smoke";
+            flame.parentElement.appendChild(smoke);
+        },i*120);
+    });
+
+    setTimeout(()=>{main.style.opacity="0"},3500);
+    setTimeout(()=>{
+        final.classList.add("show");
+        typeName("DOUDI");
+    },5000);
+});
+
+/* ✍️ Name typing */
+function typeName(text){
+    let i=0;
+    const interval=setInterval(()=>{
+        nameEl.textContent+=text[i];
+        i++;
+        if(i>=text.length) clearInterval(interval);
+    },400);
+}
+
+/* ✨ Sparkles */
+function sparkle(){
+    const s=document.createElement("div");
+    s.className="sparkle";
+    s.style.left=Math.random()*100+"vw";
+    s.style.animationDuration=(6+Math.random()*6)+"s";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),12000);
+}
+setInterval(sparkle,300);
+
+/* 🎂 Candles */
+const cake=document.getElementById("cake");
+for(let i=0;i<23;i++){
+    const c=document.createElement("div");
+    c.className="candle";
+    const f=document.createElement("div");
+    f.className="flame";
+    c.appendChild(f);
+    cake.appendChild(c);
+}
+</script>
+
+</body>
+</html>
